@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FoodBridge — Connect. Donate. Nourish.</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="home-body">
+
+  <!-- NAV -->
+  <nav class="home-nav">
+    <div class="nav-logo">
+      <span class="logo-leaf">🌿</span>
+      <span class="logo-text">FoodBridge</span>
+    </div>
+    <div class="nav-links">
+      <a href="donations.html">Donations</a>
+      <a href="login.html" class="nav-btn-outline">Login</a>
+      <a href="register.html" class="nav-btn-fill">Join Now</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🍽️ Fighting Food Waste Since 2024</div>
+      <h1 class="hero-title">
+        Every Meal<br/>
+        <em>Deserves a</em><br/>
+        Purpose.
+      </h1>
+      <p class="hero-sub">Connecting restaurants, hostels, NGOs and volunteers to make sure leftover food reaches those who need it most — not the landfill.</p>
+      <div class="hero-cta">
+        <a href="register.html" class="btn-primary">Start Donating <i class="fa fa-arrow-right"></i></a>
+        <a href="donations.html" class="btn-ghost">View Available Food</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><span id="h-total">0</span><label>Donations</label></div>
+        <div class="hstat"><span id="h-avail">0</span><label>Available Now</label></div>
+        <div class="hstat"><span id="h-pickup">0</span><label>Meals Delivered</label></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="float-card fc1"><i class="fa fa-utensils"></i><span>Pizza Margherita × 20</span><em>Available</em></div>
+        <div class="float-card fc2"><i class="fa fa-bowl-food"></i><span>Rice & Dal × 50</span><em>Accepted</em></div>
+        <div class="float-card fc3"><i class="fa fa-bread-slice"></i><span>Bread Loaves × 15</span><em>Picked Up ✓</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works">
+    <div class="section-label">How It Works</div>
+    <h2>Simple. Fast. <em>Impactful.</em></h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon"><i class="fa fa-user-plus"></i></div>
+        <h3>Register</h3>
+        <p>Sign up as a Restaurant, Hostel, NGO, or Volunteer in under 2 minutes.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i class="fa fa-box-open"></i></div>
+        <h3>Post Donations</h3>
+        <p>Restaurants & hostels list their surplus food with quantity and pickup time.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i class="fa fa-handshake"></i></div>
+        <h3>NGOs Accept</h3>
+        <p>NGOs browse available donations and accept what they can collect.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-icon"><i class="fa fa-heart"></i></div>
+        <h3>Food Reaches People</h3>
+        <p>Volunteers pick up and deliver meals to people who need them most.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO CAN JOIN -->
+  <section class="join-section">
+    <div class="section-label">Who Can Join</div>
+    <h2>Built for <em>Everyone</em></h2>
+    <div class="role-cards">
+      <div class="role-card rc-restaurant">
+        <i class="fa fa-store"></i>
+        <h3>Restaurants</h3>
+        <p>Post leftover food instead of wasting it. Build a reputation for social responsibility.</p>
+        <a href="register.html?role=restaurant">Register as Restaurant →</a>
+      </div>
+      <div class="role-card rc-hostel">
+        <i class="fa fa-building"></i>
+        <h3>Hostels</h3>
+        <p>Excess kitchen food? List it on FoodBridge and help feed the community.</p>
+        <a href="register.html?role=hostel">Register as Hostel →</a>
+      </div>
+      <div class="role-card rc-ngo">
+        <i class="fa fa-people-group"></i>
+        <h3>NGOs</h3>
+        <p>Browse and accept food donations from multiple sources in your city.</p>
+        <a href="register.html?role=ngo">Register as NGO →</a>
+      </div>
+      <div class="role-card rc-volunteer">
+        <i class="fa fa-person-running"></i>
+        <h3>Volunteers</h3>
+        <p>Help pick up and deliver food. Every hour you give feeds a family.</p>
+        <a href="register.html?role=volunteer">Register as Volunteer →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="home-footer">
+    <div class="footer-brand">
+      <span class="logo-leaf">🌿</span> <strong>FoodBridge</strong>
+      <p>Reducing food waste. Nourishing communities.</p>
+    </div>
+    <div class="footer-links">
+      <a href="donations.html">View Donations</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </div>
+    <div class="footer-note">© 2024 FoodBridge. Final Year Project.</div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script>
+    // Populate hero stats
+    const donations = JSON.parse(localStorage.getItem('fb_donations') || '[]');
+    document.getElementById('h-total').textContent = donations.length;
+    document.getElementById('h-avail').textContent = donations.filter(d => d.status === 'available').length;
+    document.getElementById('h-pickup').textContent = donations.filter(d => d.status === 'pickedup').length;
+
+    // Redirect if already logged in
+    const user = JSON.parse(localStorage.getItem('fb_current_user') || 'null');
+    if (user) {
+      const nav = document.querySelector('.nav-links');
+      let dashboardLink = '';
+      if (user.role === 'admin') {
+        dashboardLink = 'admin-dashboard.html';
+      } else if (user.role === 'ngo' || user.role === 'volunteer') {
+        dashboardLink = 'ngo-dashboard.html';
+      } else {
+        dashboardLink = 'restaurant-dashboard.html';
+      }
+      nav.innerHTML = `
+        <a href="donations.html">Donations</a>
+        <a href="${dashboardLink}" class="nav-btn-fill">Dashboard</a>
+        <a href="#" onclick="logoutUser()" class="nav-btn-outline">Logout</a>
+      `;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register — FoodBridge</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="auth-body">
+  <div class="auth-split">
+
+    <!-- LEFT PANEL -->
+    <div class="auth-left">
+      <a href="index.html" class="auth-logo"><span>🌿</span> FoodBridge</a>
+      <div class="auth-left-content">
+        <h2>Join the<br/><em>Movement.</em></h2>
+        <p>Register today and be part of the solution to food waste. Every donation counts.</p>
+        <div class="role-picker-preview">
+          <div class="rp" id="rp-restaurant"><i class="fa fa-store"></i> Restaurant</div>
+          <div class="rp" id="rp-hostel"><i class="fa fa-building"></i> Hostel</div>
+          <div class="rp" id="rp-functions"><i class="fa fa-ring"></i> Functions</div>
+          <div class="rp" id="rp-ngo"><i class="fa fa-people-group"></i> NGO</div>
+          <div class="rp" id="rp-volunteer"><i class="fa fa-person-running"></i> Volunteer</div>
+        </div>
+      </div>
+      <div class="auth-left-bg-circle"></div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="auth-right">
+      <div class="auth-card reg-card">
+        <h3>Create Account</h3>
+        <p class="auth-sub">Already registered? <a href="login.html">Sign in</a></p>
+
+        <div id="reg-error" class="auth-alert hidden"></div>
+        <div id="reg-success" class="auth-alert success hidden"></div>
+
+        <!-- Role Selection -->
+        <div class="form-group">
+          <label>I am a...</label>
+          <div class="role-select-grid">
+            <label class="role-opt" data-role="restaurant">
+              <input type="radio" name="role" value="restaurant"/>
+              <div class="role-opt-inner"><i class="fa fa-store"></i><span>Restaurant</span></div>
+            </label>
+            <label class="role-opt" data-role="hostel">
+              <input type="radio" name="role" value="hostel"/>
+              <div class="role-opt-inner"><i class="fa fa-building"></i><span>Hostel</span></div>
+            </label>
+            <label class="role-opt" data-role="ngo">
+              <input type="radio" name="role" value="ngo"/>
+              <div class="role-opt-inner"><i class="fa fa-people-group"></i><span>NGO</span></div>
+            </label>
+<label class="role-opt" data-role="volunteer">
+              <input type="radio" name="role" value="volunteer"/>
+              <div class="role-opt-inner"><i class="fa fa-person-running"></i><span>Volunteer</span></div>
+            </label>
+            <label class="role-opt admin-role" data-role="admin" style="display: none;">
+              <input type="radio" name="role" value="admin"/>
+              <div class="role-opt-inner"><i class="fa fa-user-shield"></i><span>Administrator</span></div>
+            </label>
+            <label class="role-opt" data-role="functions">
+              <input type="radio" name="role" value="functions"/>
+              <div class="role-opt-inner"><i class="fa fa-ring"></i><span>Marriages/Functions</span></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name / Organization Name</label>
+            <div class="input-wrap">
+              <i class="fa fa-user"></i>
+              <input type="text" id="reg-name" placeholder="e.g. Green Kitchen"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <div class="input-wrap">
+              <i class="fa fa-phone"></i>
+              <input type="tel" id="reg-phone" placeholder="10-digit mobile"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <i class="fa fa-envelope"></i>
+            <input type="email" id="reg-email" placeholder="you@example.com"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Address / Area</label>
+          <div class="input-wrap">
+            <i class="fa fa-map-marker-alt"></i>
+            <input type="text" id="reg-address" placeholder="Street, City"/>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-wrap">
+              <i class="fa fa-lock"></i>
+              <input type="password" id="reg-password" placeholder="Min 6 chars"/>
+              <span class="pw-toggle" onclick="togglePw('reg-password', this)"><i class="fa fa-eye"></i></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <div class="input-wrap">
+              <i class="fa fa-lock"></i>
+              <input type="password" id="reg-confirm" placeholder="Repeat password"/>
+            </div>
+          </div>
+        </div>
+
+        <button class="auth-submit-btn" onclick="registerUser()">
+          <span>Create Account</span> <i class="fa fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    function togglePw(id, el) {
+      const inp = document.getElementById(id);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      el.innerHTML = inp.type === 'password' ? '<i class="fa fa-eye"></i>' : '<i class="fa fa-eye-slash"></i>';
+    }
+
+    // Pre-select role from URL param
+    const params = new URLSearchParams(window.location.search);
+    const preRole = params.get('role');
+    if (preRole) {
+      const radio = document.querySelector(`input[value="${preRole}"]`);
+      if (radio) { radio.checked = true; radio.closest('.role-opt').classList.add('selected'); }
+    }
+
+    document.querySelectorAll('.role-opt input').forEach(inp => {
+      inp.addEventListener('change', () => {
+        document.querySelectorAll('.role-opt').forEach(o => o.classList.remove('selected'));
+        inp.closest('.role-opt').classList.add('selected');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — FoodBridge</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="auth-body">
+  <div class="auth-split">
+
+    <!-- LEFT PANEL -->
+    <div class="auth-left">
+      <a href="index.html" class="auth-logo"><span>🌿</span> FoodBridge</a>
+      <div class="auth-left-content">
+        <h2>Welcome<br/><em>Back.</em></h2>
+        <p>Log back in to continue connecting surplus food with people who need it.</p>
+        <div class="auth-feature-list">
+          <div><i class="fa fa-check-circle"></i> Real-time donation tracking</div>
+          <div><i class="fa fa-check-circle"></i> Map-based location picker</div>
+          <div><i class="fa fa-check-circle"></i> Instant NGO notifications</div>
+        </div>
+      </div>
+      <div class="auth-left-bg-circle"></div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="auth-right">
+      <div class="auth-card">
+        <h3>Sign In</h3>
+        <p class="auth-sub">Don't have an account? <a href="register.html">Register here</a></p>
+
+        <div id="login-error" class="auth-alert hidden"></div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <i class="fa fa-envelope"></i>
+            <input type="email" id="login-email" placeholder="you@example.com"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <i class="fa fa-lock"></i>
+            <input type="password" id="login-password" placeholder="••••••••"/>
+            <span class="pw-toggle" onclick="togglePw('login-password', this)"><i class="fa fa-eye"></i></span>
+          </div>
+        </div>
+
+        <button class="auth-submit-btn" onclick="loginUser()">
+          <span>Sign In</span> <i class="fa fa-arrow-right"></i>
+        </button>
+
+        <div class="auth-demo">
+          <p>Demo Accounts:</p>
+          <button onclick="fillDemo('resto@demo.com','demo123')">🍽️ Restaurant Demo</button>
+<button onclick="fillDemo('ngo@demo.com','demo123')">🤝 NGO Demo</button>
+          <button onclick="fillDemo('admin@demo.com','demo123')">👑 Admin Demo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    function fillDemo(email, pw) {
+      document.getElementById('login-email').value = email;
+      document.getElementById('login-password').value = pw;
+    }
+    function togglePw(id, el) {
+      const inp = document.getElementById(id);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      el.innerHTML = inp.type === 'password' ? '<i class="fa fa-eye"></i>' : '<i class="fa fa-eye-slash"></i>';
+    }
+    // Seed demo users if not present
+    let users = JSON.parse(localStorage.getItem('fb_users') || '[]');
+    if (!users.find(u => u.email === 'resto@demo.com')) {
+      users.push({ id: 'demo1', name: 'Green Garden Restaurant', email: 'resto@demo.com', password: 'demo123', role: 'restaurant', phone: '9876543210', address: 'MG Road, Bangalore' });
+    }
+    if (!users.find(u => u.email === 'ngo@demo.com')) {
+      users.push({ id: 'demo2', name: 'Hope Foundation NGO', email: 'ngo@demo.com', password: 'demo123', role: 'ngo', phone: '9876543211', address: 'Anna Nagar, Chennai' });
+    }
+    localStorage.setItem('fb_users', JSON.stringify(users));
+  </script>
+</body>
+</html>

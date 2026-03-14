@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard — FoodBridge</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dash-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span>🌿</span> <span class="sb-brand">FoodBridge Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="sn-item active" data-section="overview"><i class="fa fa-chart-pie"></i> <span>Platform Overview</span></a>
+      <a href="#" class="sn-item" data-section="users"><i class="fa fa-users"></i> <span>All Users</span></a>
+      <a href="#" class="sn-item" data-section="donations"><i class="fa fa-boxes-stacked"></i> <span>All Donations</span></a>
+      <a href="#" class="sn-item" data-section="manage"><i class="fa fa-cogs"></i> <span>Manage Users</span></a>
+      <a href="donations.html" class="sn-item"><i class="fa fa-eye"></i> <span>Public View</span></a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="su-avatar" id="sb-avatar">A</div>
+      <div class="su-info">
+        <div class="su-name" id="sb-name">Administrator</div>
+        <div class="su-role" id="sb-role">Admin</div>
+      </div>
+      <a href="#" onclick="logoutUser()" class="su-logout" title="Logout"><i class="fa fa-sign-out-alt"></i></a>
+    </div>
+  </aside>
+
+  <!-- MOBILE TOPBAR -->
+  <div class="mobile-topbar">
+    <button class="hamburger" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+    <span class="mt-logo">🌿 FoodBridge Admin</span>
+    <a href="#" onclick="logoutUser()"><i class="fa fa-sign-out-alt"></i></a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="dash-main">
+
+    <!-- OVERVIEW SECTION -->
+    <section class="dash-section active" id="section-overview">
+      <div class="dash-header">
+        <div>
+          <h2>Platform <em>Overview</em></h2>
+          <p>Real-time statistics across all FoodBridge activity.</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card sc-purple">
+          <div class="sc-icon"><i class="fa fa-users"></i></div>
+          <div class="sc-info">
+            <span id="stat-total-users">0</span>
+            <label>Total Users</label>
+          </div>
+        </div>
+        <div class="stat-card sc-blue">
+          <div class="sc-icon"><i class="fa fa-boxes-stacked"></i></div>
+          <div class="sc-info">
+            <span id="stat-total-donations">0</span>
+            <label>Total Donations</label>
+          </div>
+        </div>
+        <div class="stat-card sc-green">
+          <div class="sc-icon"><i class="fa fa-handshake"></i></div>
+          <div class="sc-info">
+            <span id="stat-available">0</span>
+            <label>Available Now</label>
+          </div>
+        </div>
+        <div class="stat-card sc-amber">
+          <div class="sc-icon"><i class="fa fa-circle-check"></i></div>
+          <div class="sc-info">
+            <span id="stat-delivered">0</span>
+            <label>Meals Delivered</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="dash-card">
+        <div class="dc-header">
+          <h3>Quick Actions</h3>
+        </div>
+        <div class="form-actions" style="justify-content: flex-start; flex-wrap: wrap; gap: 12px; padding: 20px;">
+          <button class="btn-primary" onclick="showSection('users')"><i class="fa fa-users"></i> View All Users</button>
+          <button class="btn-primary" onclick="showSection('donations')"><i class="fa fa-boxes-stacked"></i> View All Donations</button>
+          <button class="btn-primary" onclick="showSection('manage')"><i class="fa fa-cogs"></i> Manage Users</button>
+          <button class="btn-outline-secondary" onclick="clearAllData()">⚠️ Reset Demo Data</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL USERS SECTION -->
+    <section class="dash-section" id="section-users">
+      <div class="dash-header">
+        <div>
+          <h2>All <em>Users</em></h2>
+          <p>Complete list of registered users across all roles.</p>
+        </div>
+        <button class="btn-primary" onclick="exportUsersCSV()"><i class="fa fa-download"></i> Export CSV</button>
+      </div>
+      <div class="dash-card">
+        <div id="all-users-table" class="donation-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- ALL DONATIONS SECTION -->
+    <section class="dash-section" id="section-donations">
+      <div class="dash-header">
+        <div>
+          <h2>All <em>Donations</em></h2>
+          <p>All food donations posted on the platform.</p>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="adminFilterDonations('all', this)">All</button>
+          <button class="filter-btn" onclick="adminFilterDonations('available', this)">Available</button>
+          <button class="filter-btn" onclick="adminFilterDonations('accepted', this)">Accepted</button>
+          <button class="filter-btn" onclick="adminFilterDonations('pickedup', this)">Delivered</button>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div id="all-donations-grid" class="donations-grid"></div>
+      </div>
+    </section>
+
+    <!-- MANAGE USERS SECTION -->
+    <section class="dash-section" id="section-manage">
+      <div class="dash-header">
+        <div>
+          <h2>Manage <em>Users</em></h2>
+          <p>Approve, edit roles, or remove users.</p>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div id="manage-users-grid" class="donations-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MAP MODAL -->
+  <div id="map-modal" class="modal hidden">
+    <div class="modal-overlay" onclick="closeMapModal()"></div>
+    <div class="modal-content map-modal-content">
+      <div class="modal-header">
+        <h3><i class="fa fa-map"></i> View on Map</h3>
+        <button onclick="closeMapModal()" class="modal-close"><i class="fa fa-xmark"></i></button>
+      </div>
+      <div id="view-map" class="map-container map-modal-map"></div>
+      <div id="view-map-info" class="map-view-info"></div>
+    </div>
+  </div>
+
+<script src="js/auth.js"></script>
+  <script src="js/donation.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Restaurant Dashboard — FoodBridge</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dash-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span>🌿</span> <span class="sb-brand">FoodBridge</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="sn-item active" data-section="overview"><i class="fa fa-chart-pie"></i> <span>Overview</span></a>
+      <a href="#" class="sn-item" data-section="add-donation"><i class="fa fa-plus-circle"></i> <span>Add Donation</span></a>
+      <a href="#" class="sn-item" data-section="my-donations"><i class="fa fa-list"></i> <span>My Donations</span></a>
+      <a href="donations.html" class="sn-item"><i class="fa fa-eye"></i> <span>All Donations</span></a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="su-avatar" id="sb-avatar">R</div>
+      <div class="su-info">
+        <div class="su-name" id="sb-name">Restaurant</div>
+        <div class="su-role" id="sb-role">Restaurant</div>
+      </div>
+      <a href="#" onclick="logoutUser()" class="su-logout" title="Logout"><i class="fa fa-sign-out-alt"></i></a>
+    </div>
+  </aside>
+
+  <!-- MOBILE TOPBAR -->
+  <div class="mobile-topbar">
+    <button class="hamburger" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+    <span class="mt-logo">🌿 FoodBridge</span>
+    <a href="#" onclick="logoutUser()"><i class="fa fa-sign-out-alt"></i></a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="dash-main">
+
+    <!-- OVERVIEW SECTION -->
+    <section class="dash-section active" id="section-overview">
+      <div class="dash-header">
+        <div>
+          <h2>Good day, <em id="greet-name">Restaurant</em> 👋</h2>
+          <p>Here's a summary of your food donation activity.</p>
+        </div>
+        <button class="btn-primary" onclick="showSection('add-donation')"><i class="fa fa-plus"></i> Add Donation</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card sc-blue">
+          <div class="sc-icon"><i class="fa fa-boxes-stacked"></i></div>
+          <div class="sc-info">
+            <span id="stat-total">0</span>
+            <label>Total Donations</label>
+          </div>
+        </div>
+        <div class="stat-card sc-green">
+          <div class="sc-icon"><i class="fa fa-circle-check"></i></div>
+          <div class="sc-info">
+            <span id="stat-avail">0</span>
+            <label>Available</label>
+          </div>
+        </div>
+        <div class="stat-card sc-amber">
+          <div class="sc-icon"><i class="fa fa-truck-fast"></i></div>
+          <div class="sc-info">
+            <span id="stat-accepted">0</span>
+            <label>Accepted</label>
+          </div>
+        </div>
+        <div class="stat-card sc-purple">
+          <div class="sc-icon"><i class="fa fa-heart"></i></div>
+          <div class="sc-info">
+            <span id="stat-picked">0</span>
+            <label>Picked Up</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent donations -->
+      <div class="dash-card">
+        <div class="dc-header">
+          <h3>Recent Donations</h3>
+          <a href="#" onclick="showSection('my-donations')">View all →</a>
+        </div>
+        <div id="recent-donations-list" class="donation-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- ADD DONATION SECTION -->
+    <section class="dash-section" id="section-add-donation">
+      <div class="dash-header">
+        <div>
+          <h2>Add Food <em>Donation</em></h2>
+          <p>List your surplus food so NGOs can pick it up.</p>
+        </div>
+      </div>
+
+      <div class="dash-card donation-form-card">
+        <div id="don-error" class="auth-alert hidden"></div>
+        <div id="don-success" class="auth-alert success hidden"></div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Food Name <span class="req">*</span></label>
+            <div class="input-wrap">
+              <i class="fa fa-utensils"></i>
+              <input type="text" id="don-name" placeholder="e.g. Biryani, Bread"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Quantity <span class="req">*</span></label>
+            <div class="input-wrap">
+              <i class="fa fa-weight-scale"></i>
+              <input type="text" id="don-qty" placeholder="e.g. 20 plates, 5 kg"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Pickup Date & Time <span class="req">*</span></label>
+            <div class="input-wrap">
+              <i class="fa fa-clock"></i>
+              <input type="datetime-local" id="don-time"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Contact Number <span class="req">*</span></label>
+            <div class="input-wrap">
+              <i class="fa fa-phone"></i>
+              <input type="tel" id="don-contact" placeholder="Mobile number"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Pickup Location <span class="req">*</span></label>
+          <div class="input-wrap">
+            <i class="fa fa-map-marker-alt"></i>
+            <input type="text" id="don-location" placeholder="Full address"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Description / Notes</label>
+          <div class="input-wrap">
+            <i class="fa fa-note-sticky"></i>
+            <input type="text" id="don-notes" placeholder="e.g. Vegetarian, contains nuts..."/>
+          </div>
+        </div>
+
+        <!-- Map Picker -->
+        <div class="form-group">
+          <label>Pin Location on Map <span class="tag-optional">Optional</span></label>
+          <div class="map-instructions"><i class="fa fa-info-circle"></i> Click on the map to select your exact pickup location.</div>
+          <div id="donation-map" class="map-container"></div>
+          <div id="map-coords" class="map-coords-display hidden">
+            <i class="fa fa-location-dot"></i> Lat: <span id="map-lat">—</span>, Lng: <span id="map-lng">—</span>
+          </div>
+        </div>
+
+        <!-- Food Items List -->
+        <div class="food-items-section">
+          <div class="fis-header">
+            <h4>Food Items</h4>
+            <button class="btn-add-item" onclick="addFoodItem()"><i class="fa fa-plus"></i> Add Another Item</button>
+          </div>
+          <div id="food-items-list">
+            <!-- dynamically filled -->
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-primary" onclick="submitDonation()"><i class="fa fa-paper-plane"></i> Post Donation</button>
+          <button class="btn-outline-secondary" onclick="clearDonationForm()">Clear Form</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY DONATIONS SECTION -->
+    <section class="dash-section" id="section-my-donations">
+      <div class="dash-header">
+        <div>
+          <h2>My <em>Donations</em></h2>
+          <p>All food donations you have posted.</p>
+        </div>
+        <button class="btn-primary" onclick="showSection('add-donation')"><i class="fa fa-plus"></i> New Donation</button>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterDonations('all', this)">All</button>
+        <button class="filter-btn" onclick="filterDonations('available', this)">Available</button>
+        <button class="filter-btn" onclick="filterDonations('accepted', this)">Accepted</button>
+        <button class="filter-btn" onclick="filterDonations('pickedup', this)">Picked Up</button>
+      </div>
+      <div id="my-donations-grid" class="donations-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- MAP MODAL -->
+  <div id="map-modal" class="modal hidden">
+    <div class="modal-overlay" onclick="closeMapModal()"></div>
+    <div class="modal-content map-modal-content">
+      <div class="modal-header">
+        <h3><i class="fa fa-map"></i> View on Map</h3>
+        <button onclick="closeMapModal()" class="modal-close"><i class="fa fa-xmark"></i></button>
+      </div>
+      <div id="view-map" class="map-container map-modal-map"></div>
+      <div id="view-map-info" class="map-view-info"></div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/donation.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    // Google Maps loader
+    window.initMap = function() {
+      window.mapsReady = true;
+      if (window.pendingMapInit) window.pendingMapInit();
+    };
+
+    // Load maps API (demo key — replace with real key)
+    const script = document.createElement('script');
+    script.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyDemo_Replace_With_Real_Key&callback=initMap';
+    script.async = true;
+    script.defer = true;
+    script.onerror = () => { window.mapsReady = false; console.warn('Maps API not loaded'); };
+    document.head.appendChild(script);
+  </script>
+</body>
+</html>

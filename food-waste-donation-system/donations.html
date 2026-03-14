@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Available Donations — FoodBridge</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="public-body">
+
+  <!-- NAV -->
+  <nav class="home-nav">
+    <div class="nav-logo">
+      <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:8px;">
+        <span class="logo-leaf">🌿</span>
+        <span class="logo-text">FoodBridge</span>
+      </a>
+    </div>
+    <div class="nav-links" id="pub-nav-links">
+      <a href="index.html">Home</a>
+      <a href="login.html" class="nav-btn-outline">Login</a>
+      <a href="register.html" class="nav-btn-fill">Register</a>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="public-page-header">
+    <h1>Food Donations <em>Near You</em></h1>
+    <p>Browse all available food donations from restaurants and hostels. Register as an NGO to accept donations.</p>
+    <div class="pub-stats-bar">
+      <div><span id="pub-total">0</span> Total</div>
+      <div><span id="pub-avail">0</span> Available</div>
+      <div><span id="pub-accepted">0</span> Accepted</div>
+      <div><span id="pub-picked">0</span> Delivered</div>
+    </div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="pub-controls">
+    <div class="search-bar-wrap">
+      <i class="fa fa-search"></i>
+      <input type="text" id="pub-search" placeholder="Search by food name, location..." oninput="pubSearch(this.value)"/>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="pubFilter('all', this)">All</button>
+      <button class="filter-btn" onclick="pubFilter('available', this)">Available</button>
+      <button class="filter-btn" onclick="pubFilter('accepted', this)">Accepted</button>
+      <button class="filter-btn" onclick="pubFilter('pickedup', this)">Delivered</button>
+    </div>
+  </div>
+
+  <!-- DONATIONS GRID -->
+  <div class="pub-grid-container">
+    <div id="pub-donations-grid" class="donations-grid pub-donations-grid"></div>
+    <div id="pub-empty" class="empty-state hidden">
+      <i class="fa fa-box-open"></i>
+      <h3>No Donations Found</h3>
+      <p>No donations match your search. Try a different filter.</p>
+    </div>
+  </div>
+
+  <!-- MAP MODAL -->
+  <div id="map-modal" class="modal hidden">
+    <div class="modal-overlay" onclick="closeMapModal()"></div>
+    <div class="modal-content map-modal-content">
+      <div class="modal-header">
+        <h3><i class="fa fa-map"></i> Donation Location</h3>
+        <button onclick="closeMapModal()" class="modal-close"><i class="fa fa-xmark"></i></button>
+      </div>
+      <div id="view-map" class="map-container map-modal-map"></div>
+      <div id="view-map-info" class="map-view-info"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="home-footer" style="margin-top:60px;">
+    <div class="footer-brand">
+      <span>🌿</span> <strong>FoodBridge</strong>
+      <p>Reducing food waste. Nourishing communities.</p>
+    </div>
+    <div class="footer-note">© 2024 FoodBridge. Final Year Project.</div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/donation.js"></script>
+  <script>
+    window.initMap = function() { window.mapsReady = true; if (window.pendingMapInit) window.pendingMapInit(); };
+    const script = document.createElement('script');
+    script.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyDemo_Replace_With_Real_Key&callback=initMap';
+    script.async = true; script.defer = true;
+    script.onerror = () => { window.mapsReady = false; };
+    document.head.appendChild(script);
+
+    // Update nav if logged in
+    const user = JSON.parse(localStorage.getItem('fb_current_user') || 'null');
+    if (user) {
+      let dashboardLink = '';
+      if (user.role === 'admin') {
+        dashboardLink = 'admin-dashboard.html';
+      } else if (user.role === 'ngo' || user.role === 'volunteer') {
+        dashboardLink = 'ngo-dashboard.html';
+      } else {
+        dashboardLink = 'restaurant-dashboard.html';
+      }
+      document.getElementById('pub-nav-links').innerHTML = `
+        <a href="index.html">Home</a>
+        <a href="${dashboardLink}" class="nav-btn-fill">Dashboard</a>
+        <a href="#" onclick="logoutUser()" class="nav-btn-outline">Logout</a>
+      `;
+    }
+
+    let allDonations = [];
+    let currentFilter = 'all';
+    let currentSearch = '';
+
+    function loadPublicDonations() {
+      allDonations = JSON.parse(localStorage.getItem('fb_donations') || '[]');
+      // Stats
+      document.getElementById('pub-total').textContent = allDonations.length;
+      document.getElementById('pub-avail').textContent = allDonations.filter(d=>d.status==='available').length;
+      document.getElementById('pub-accepted').textContent = allDonations.filter(d=>d.status==='accepted').length;
+      document.getElementById('pub-picked').textContent = allDonations.filter(d=>d.status==='pickedup').length;
+      renderPublicGrid();
+    }
+
+    function renderPublicGrid() {
+      let filtered = allDonations;
+      if (currentFilter !== 'all') filtered = filtered.filter(d => d.status === currentFilter);
+      if (currentSearch) {
+        const q = currentSearch.toLowerCase();
+        filtered = filtered.filter(d =>
+          d.foodName.toLowerCase().includes(q) ||
+          d.location.toLowerCase().includes(q) ||
+          d.donorName.toLowerCase().includes(q)
+        );
+      }
+      filtered = filtered.slice().reverse();
+
+      const grid = document.getElementById('pub-donations-grid');
+      const empty = document.getElementById('pub-empty');
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(d => buildDonationCard(d, 'public')).join('');
+    }
+
+    function pubFilter(f, el) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      renderPublicGrid();
+    }
+
+    function pubSearch(val) {
+      currentSearch = val;
+      renderPublicGrid();
+    }
+
+    loadPublicDonations();
+  </script>
+</body>
+</html>

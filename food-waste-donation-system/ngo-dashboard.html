@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NGO Dashboard — FoodBridge</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dash-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span>🌿</span> <span class="sb-brand">FoodBridge</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="sn-item active" data-section="overview"><i class="fa fa-chart-pie"></i> <span>Overview</span></a>
+      <a href="#" class="sn-item" data-section="available"><i class="fa fa-boxes-stacked"></i> <span>Available Food</span></a>
+      <a href="#" class="sn-item" data-section="my-accepted"><i class="fa fa-handshake"></i> <span>My Accepted</span></a>
+      <a href="#" class="sn-item" data-section="picked-up"><i class="fa fa-circle-check"></i> <span>Picked Up</span></a>
+      <a href="donations.html" class="sn-item"><i class="fa fa-eye"></i> <span>All Donations</span></a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="su-avatar" id="sb-avatar">N</div>
+      <div class="su-info">
+        <div class="su-name" id="sb-name">NGO</div>
+        <div class="su-role" id="sb-role">NGO</div>
+      </div>
+      <a href="#" onclick="logoutUser()" class="su-logout" title="Logout"><i class="fa fa-sign-out-alt"></i></a>
+    </div>
+  </aside>
+
+  <!-- MOBILE TOPBAR -->
+  <div class="mobile-topbar">
+    <button class="hamburger" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+    <span class="mt-logo">🌿 FoodBridge</span>
+    <a href="#" onclick="logoutUser()"><i class="fa fa-sign-out-alt"></i></a>
+  </div>
+
+  <!-- MAIN -->
+  <main class="dash-main">
+
+    <!-- OVERVIEW -->
+    <section class="dash-section active" id="section-overview">
+      <div class="dash-header">
+        <div>
+          <h2>Welcome, <em id="greet-name">NGO</em> 🤝</h2>
+          <p>Find and collect available food donations near you.</p>
+        </div>
+        <button class="btn-primary" onclick="showSection('available')"><i class="fa fa-boxes-stacked"></i> Browse Food</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card sc-blue">
+          <div class="sc-icon"><i class="fa fa-boxes-stacked"></i></div>
+          <div class="sc-info"><span id="stat-total-avail">0</span><label>Total Available</label></div>
+        </div>
+        <div class="stat-card sc-green">
+          <div class="sc-icon"><i class="fa fa-handshake"></i></div>
+          <div class="sc-info"><span id="stat-my-accepted">0</span><label>I Accepted</label></div>
+        </div>
+        <div class="stat-card sc-amber">
+          <div class="sc-icon"><i class="fa fa-circle-check"></i></div>
+          <div class="sc-info"><span id="stat-my-picked">0</span><label>I Picked Up</label></div>
+        </div>
+        <div class="stat-card sc-purple">
+          <div class="sc-icon"><i class="fa fa-globe"></i></div>
+          <div class="sc-info"><span id="stat-all-picked">0</span><label>Total Delivered</label></div>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dc-header">
+          <h3>Newly Available Food</h3>
+          <a href="#" onclick="showSection('available')">View all →</a>
+        </div>
+        <div id="ngo-recent-grid" class="donations-grid mini-grid"></div>
+      </div>
+    </section>
+
+    <!-- AVAILABLE FOOD -->
+    <section class="dash-section" id="section-available">
+      <div class="dash-header">
+        <div>
+          <h2>Available <em>Donations</em></h2>
+          <p>Browse and accept food donations posted by restaurants and hostels.</p>
+        </div>
+        <div class="search-bar-wrap">
+          <i class="fa fa-search"></i>
+          <input type="text" id="search-donations" placeholder="Search by food or location..." oninput="searchDonations(this.value)"/>
+        </div>
+      </div>
+      <div id="available-donations-grid" class="donations-grid"></div>
+    </section>
+
+    <!-- MY ACCEPTED -->
+    <section class="dash-section" id="section-my-accepted">
+      <div class="dash-header">
+        <div>
+          <h2>My <em>Accepted</em> Donations</h2>
+          <p>Donations you have accepted — mark them as picked up once collected.</p>
+        </div>
+      </div>
+      <div id="my-accepted-grid" class="donations-grid"></div>
+    </section>
+
+    <!-- PICKED UP -->
+    <section class="dash-section" id="section-picked-up">
+      <div class="dash-header">
+        <div>
+          <h2>Picked Up <em>History</em></h2>
+          <p>Donations you have successfully collected and distributed.</p>
+        </div>
+      </div>
+      <div id="picked-up-grid" class="donations-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- MAP MODAL -->
+  <div id="map-modal" class="modal hidden">
+    <div class="modal-overlay" onclick="closeMapModal()"></div>
+    <div class="modal-content map-modal-content">
+      <div class="modal-header">
+        <h3><i class="fa fa-map"></i> View on Map</h3>
+        <button onclick="closeMapModal()" class="modal-close"><i class="fa fa-xmark"></i></button>
+      </div>
+      <div id="view-map" class="map-container map-modal-map"></div>
+      <div id="view-map-info" class="map-view-info"></div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/donation.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    window.initMap = function() { window.mapsReady = true; if (window.pendingMapInit) window.pendingMapInit(); };
+    const script = document.createElement('script');
+    script.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyDemo_Replace_With_Real_Key&callback=initMap';
+    script.async = true; script.defer = true;
+    script.onerror = () => { window.mapsReady = false; };
+    document.head.appendChild(script);
+  </script>
+</body>
+</html>
